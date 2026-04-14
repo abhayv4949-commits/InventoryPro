@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.inventorypro.ui.LoginController"
+           style="-fx-background-color: #F1F5F9;">
+
+    <!-- Accent blob top-left -->
+    <Pane mouseTransparent="true">
+        <Region style="-fx-background-color: radial-gradient(center 0% 0%, radius 60%, #6366F133, transparent);"
+                prefWidth="500" prefHeight="400"
+                translateX="-200" translateY="-150"/>
+        <Region style="-fx-background-color: radial-gradient(center 100% 100%, radius 50%, #06B6D422, transparent);"
+                prefWidth="400" prefHeight="400"
+                translateX="300" translateY="250"/>
+    </Pane>
+
+    <VBox spacing="0" alignment="CENTER"
+          maxWidth="420"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 16;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 40, 0, 0, 8);
+                 -fx-padding: 48 44 44 44;">
+
+        <!-- Logo -->
+        <VBox spacing="4" alignment="CENTER" style="-fx-padding: 0 0 36 0;">
+            <Label text="⬡"
+                   style="-fx-font-size: 36px; -fx-text-fill: #6366F1;"/>
+            <Label text="InventoryPro"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold;
+                          -fx-text-fill: #0F172A;"/>
+            <Label text="AI-Enhanced Inventory Management"
+                   style="-fx-font-size: 12px; -fx-text-fill: #94A3B8;"/>
+        </VBox>
+
+        <!-- Username -->
+        <VBox spacing="6" style="-fx-padding: 0 0 16 0;">
+            <Label text="Username"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                          -fx-text-fill: #374151;"/>
+            <TextField fx:id="tfUsername" promptText="Enter your username"
+                       style="-fx-background-color: #F8FAFC;
+                              -fx-border-color: #E2E8F0;
+                              -fx-border-width: 1.5;
+                              -fx-border-radius: 8;
+                              -fx-background-radius: 8;
+                              -fx-padding: 11 14;
+                              -fx-font-size: 13px;
+                              -fx-text-fill: #0F172A;
+                              -fx-prompt-text-fill: #CBD5E1;"/>
+        </VBox>
+
+        <!-- Password -->
+        <VBox spacing="6" style="-fx-padding: 0 0 8 0;">
+            <Label text="Password"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                          -fx-text-fill: #374151;"/>
+            <PasswordField fx:id="tfPassword" promptText="Enter your password"
+                           style="-fx-background-color: #F8FAFC;
+                                  -fx-border-color: #E2E8F0;
+                                  -fx-border-width: 1.5;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-padding: 11 14;
+                                  -fx-font-size: 13px;
+                                  -fx-text-fill: #0F172A;
+                                  -fx-prompt-text-fill: #CBD5E1;"/>
+        </VBox>
+
+        <Label fx:id="lblError" text=""
+               style="-fx-text-fill: #EF4444; -fx-font-size: 12px;
+                      -fx-padding: 4 0 12 0;"/>
+
+        <!-- Login Button -->
+        <Button fx:id="btnLogin" text="Sign In"
+                onAction="#handleLogin" maxWidth="Infinity"
+                style="-fx-background-color: #6366F1;
+                       -fx-text-fill: white;
+                       -fx-font-size: 14px;
+                       -fx-font-weight: bold;
+                       -fx-padding: 13;
+                       -fx-background-radius: 8;
+                       -fx-cursor: hand;
+                       -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.35), 12, 0, 0, 4);"/>
+
+        <Separator style="-fx-background-color: #E2E8F0; -fx-padding: 20 0;"/>
+
+        <!-- Demo creds -->
+        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 18 0 0 0;">
+            <VBox alignment="CENTER" spacing="2"
+                  style="-fx-background-color: #F8FAFC;
+                         -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                         -fx-border-radius: 8; -fx-background-radius: 8;
+                         -fx-padding: 8 16;">
+                <Label text="ADMIN"
+                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                              -fx-text-fill: #6366F1; -fx-letter-spacing: 1px;"/>
+                <Label text="admin / admin123"
+                       style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="2"
+                  style="-fx-background-color: #F8FAFC;
+                         -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                         -fx-border-radius: 8; -fx-background-radius: 8;
+                         -fx-padding: 8 16;">
+                <Label text="STAFF"
+                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                              -fx-text-fill: #06B6D4; -fx-letter-spacing: 1px;"/>
+                <Label text="staff / staff123"
+                       style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</StackPane>

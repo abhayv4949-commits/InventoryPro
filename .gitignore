@@ -1,0 +1,11 @@
+target/ 
+nbproject/ 
+nb-configuration.xml 
+*.class 
+.DS_Store 
+Thumbs.db 
+*.log 
+__pycache__/ 
+*.pyc 
+.idea/ 
+*.iml 

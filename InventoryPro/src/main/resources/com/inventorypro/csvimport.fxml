@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.inventorypro.ui.CSVController"
+      spacing="20" style="-fx-padding:28;-fx-background-color:#F1F5F9;">
+
+    <VBox spacing="4">
+        <Label text="📂 CSV Import"
+               style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+        <Label text="Upload a CSV file to bulk-import products"
+               style="-fx-font-size:12px;-fx-text-fill:#94A3B8;"/>
+    </VBox>
+
+    <!-- Drop zone -->
+    <VBox alignment="CENTER" spacing="12" prefHeight="140"
+          style="-fx-background-color:white;-fx-background-radius:12;
+                 -fx-border-color:#C7D2FE;-fx-border-width:2;
+                 -fx-border-style:dashed;-fx-border-radius:12;-fx-padding:28;">
+        <Label text="📄" style="-fx-font-size:36px;"/>
+        <Label text="Select a CSV file to preview and import"
+               style="-fx-font-size:13px;-fx-text-fill:#64748B;"/>
+        <Label text="Required columns: name, quantity — Optional: category, price, reorder_level"
+               style="-fx-font-size:11px;-fx-text-fill:#94A3B8;"/>
+        <HBox spacing="12" alignment="CENTER">
+            <Button text="📁 Choose File" onAction="#handleChooseFile"
+                    style="-fx-background-color:#6366F1;-fx-text-fill:white;
+                           -fx-font-weight:bold;-fx-padding:10 22;
+                           -fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnImport" text="⬆ Import to Database"
+                    onAction="#handleImport" disable="true"
+                    style="-fx-background-color:#059669;-fx-text-fill:white;
+                           -fx-font-weight:bold;-fx-padding:10 22;
+                           -fx-background-radius:8;-fx-cursor:hand;"/>
+        </HBox>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="lblStatus" text="No file loaded"
+               style="-fx-font-size:12px;-fx-text-fill:#94A3B8;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label text="Records to import:" style="-fx-font-size:12px;-fx-text-fill:#374151;-fx-font-weight:bold;"/>
+        <Label fx:id="lblCount" text="0"
+               style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#6366F1;"/>
+    </HBox>
+
+    <VBox spacing="12" VBox.vgrow="ALWAYS"
+          style="-fx-background-color:white;-fx-background-radius:12;
+                 -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:20;">
+        <Label text="Preview"
+               style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color:transparent;-fx-table-cell-border-color:#F1F5F9;">
+            <columns>
+                <TableColumn fx:id="colName"     text="Name"     prefWidth="180"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="120"/>
+                <TableColumn fx:id="colQty"      text="Quantity" prefWidth="90"/>
+                <TableColumn fx:id="colPrice"    text="Price"    prefWidth="90"/>
+                <TableColumn fx:id="colReorder"  text="Reorder"  prefWidth="90"/>
+            </columns>
+            <placeholder>
+                <Label text="Choose a CSV file to preview"
+                       style="-fx-text-fill:#94A3B8;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

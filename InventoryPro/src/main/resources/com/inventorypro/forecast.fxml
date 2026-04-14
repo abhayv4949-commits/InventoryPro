@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.inventorypro.ui.ForecastController"
+      spacing="20" style="-fx-padding:28;-fx-background-color:#F1F5F9;">
+
+    <VBox spacing="4">
+        <Label text="📈 AI Demand Forecast"
+               style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+        <Label text="Prophet + XGBoost hybrid forecasting via Python ML service"
+               style="-fx-font-size:12px;-fx-text-fill:#94A3B8;"/>
+    </VBox>
+
+    <HBox spacing="16">
+        <!-- Forecast Card -->
+        <VBox spacing="16" prefWidth="340"
+              style="-fx-background-color:white;-fx-background-radius:12;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:24;">
+            <Label text="Single Product Forecast"
+                   style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <VBox spacing="6">
+                <Label text="Select Product"
+                       style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#374151;"/>
+                <ComboBox fx:id="cbProduct" maxWidth="Infinity"
+                          style="-fx-background-color:#F8FAFC;-fx-border-color:#E2E8F0;
+                                 -fx-border-radius:7;-fx-background-radius:7;"/>
+            </VBox>
+            <HBox spacing="10">
+                <Button text="🔮 Forecast" onAction="#handleForecast"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        style="-fx-background-color:#6366F1;-fx-text-fill:white;
+                               -fx-font-weight:bold;-fx-padding:10;
+                               -fx-background-radius:8;-fx-cursor:hand;"/>
+                <Button text="📊 All Products" onAction="#handleForecastAll"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        style="-fx-background-color:#EEF2FF;-fx-text-fill:#6366F1;
+                               -fx-font-weight:bold;-fx-padding:10;
+                               -fx-background-radius:8;-fx-cursor:hand;"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="7-Day Forecast"
+                   style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#94A3B8;"/>
+            <Label fx:id="lblForecast" text="—"
+                   style="-fx-font-size:36px;-fx-font-weight:bold;-fx-text-fill:#6366F1;"/>
+            <Label text="Days of stock remaining"
+                   style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#94A3B8;"/>
+            <Label fx:id="lblDaysLeft" text="—"
+                   style="-fx-font-size:28px;-fx-font-weight:bold;-fx-text-fill:#059669;"/>
+
+            <TextArea fx:id="lblRecommendation" editable="false" prefRowCount="4"
+                      style="-fx-background-color:#F0FDF4;-fx-border-color:#BBF7D0;
+                             -fx-border-radius:8;-fx-background-radius:8;
+                             -fx-font-size:12px;"/>
+            <Label fx:id="lblStatus" text="Select a product and click Forecast"
+                   style="-fx-font-size:11px;-fx-text-fill:#94A3B8;"/>
+        </VBox>
+
+        <!-- Products table -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS"
+              style="-fx-background-color:white;-fx-background-radius:12;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:20;">
+            <Label text="Products with ML Data"
+                   style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <TableView fx:id="tblProducts" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color:transparent;-fx-table-cell-border-color:#F1F5F9;">
+                <columns>
+                    <TableColumn fx:id="colName"        text="Product"      prefWidth="140"/>
+                    <TableColumn fx:id="colCategory"    text="Category"     prefWidth="100"/>
+                    <TableColumn fx:id="colQty"         text="Stock"        prefWidth="70"/>
+                    <TableColumn fx:id="colReorder"     text="Reorder"      prefWidth="70"/>
+                    <TableColumn fx:id="colWeeklySales" text="Avg Wk Sales" prefWidth="110"/>
+                    <TableColumn fx:id="colPrice"       text="Price"        prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

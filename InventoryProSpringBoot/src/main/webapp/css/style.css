@@ -1,0 +1,288 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F1F5F9;
+    color: #0F172A;
+}
+
+/* ── Topbar ── */
+.topbar {
+    background: white;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border-bottom: 1px solid #E2E8F0;
+}
+.topbar .brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #6366F1;
+    text-decoration: none;
+}
+.topbar .nav-links a {
+    margin-left: 20px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 7px;
+    transition: background 0.15s;
+}
+.topbar .nav-links a:hover,
+.topbar .nav-links a.active {
+    background: #EEF2FF;
+    color: #6366F1;
+}
+.topbar .user-info {
+    font-size: 13px;
+    color: #64748B;
+}
+.topbar .user-info span {
+    font-weight: 600;
+    color: #0F172A;
+}
+.btn-logout {
+    margin-left: 16px;
+    padding: 6px 14px;
+    background: #FEF2F2;
+    color: #EF4444;
+    border: 1px solid #FECACA;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ── Container ── */
+.container { padding: 28px 32px; }
+
+/* ── Page Title ── */
+.page-title { font-size: 22px; font-weight: 700; color: #0F172A; }
+.page-sub   { font-size: 13px; color: #94A3B8; margin-top: 3px; }
+
+/* ── KPI Cards ── */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+.kpi-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.kpi-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #94A3B8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.kpi-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 6px 0 2px;
+}
+.kpi-sub { font-size: 11px; color: #94A3B8; }
+.kpi-bar {
+    height: 3px;
+    border-radius: 4px;
+    width: 48px;
+    margin-top: 10px;
+}
+
+/* ── Card ── */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 16px;
+}
+
+/* ── Table ── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+th {
+    background: #F8FAFC;
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #E2E8F0;
+}
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #374151;
+}
+tr:hover td { background: #FAFBFF; }
+tr.low-stock td { background: #FEF2F2 !important; }
+
+/* ── Badges ── */
+.badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.badge-red    { background: #FEE2E2; color: #DC2626; }
+.badge-green  { background: #DCFCE7; color: #16A34A; }
+.badge-blue   { background: #DBEAFE; color: #1D4ED8; }
+.badge-orange { background: #FEF3C7; color: #D97706; }
+
+/* ── Buttons ── */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary  { background: #6366F1; color: white; }
+.btn-edit     { background: #EEF2FF; color: #6366F1; }
+.btn-danger   { background: #FEF2F2; color: #EF4444; border: 1px solid #FECACA; }
+.btn-success  { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+
+/* ── Forms ── */
+.form-group { margin-bottom: 14px; }
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+}
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #F8FAFC;
+    color: #0F172A;
+}
+.form-control:focus {
+    outline: none;
+    border-color: #6366F1;
+    background: white;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ── Search bar ── */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    align-items: center;
+}
+.search-bar input {
+    padding: 9px 14px;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    background: white;
+    min-width: 280px;
+}
+
+/* ── Alert ── */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+.alert-error   { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.alert-success { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+
+/* ── Login page ── */
+.login-bg {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1F5F9;
+}
+.login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 48px 44px;
+    width: 400px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+.login-logo {
+    font-size: 32px;
+    color: #6366F1;
+    text-align: center;
+    margin-bottom: 6px;
+}
+.login-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0F172A;
+    text-align: center;
+}
+.login-sub {
+    font-size: 13px;
+    color: #94A3B8;
+    text-align: center;
+    margin-bottom: 32px;
+}
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: #6366F1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+}
+.login-hint {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+.hint-pill {
+    padding: 6px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #64748B;
+    background: #F8FAFC;
+}
+
+/* ── Select dropdown ── */
+select.form-control {
+    appearance: none;
+    cursor: pointer;
+}

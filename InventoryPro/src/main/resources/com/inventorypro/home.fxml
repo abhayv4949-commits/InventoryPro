@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.inventorypro.ui.HomeController"
+      spacing="0"
+      style="-fx-padding: 28; -fx-background-color: #F1F5F9;">
+
+    <!-- Top Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12"
+          style="-fx-padding: 0 0 24 0;">
+        <VBox>
+            <Label text="Dashboard Overview"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+            <Label text="Real-time inventory intelligence"
+                   style="-fx-font-size: 12px; -fx-text-fill: #94A3B8;"/>
+        </VBox>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="tfSearch"
+                   promptText="🔍  Search products..."
+                   prefWidth="260"
+                   style="-fx-background-color: white;
+                          -fx-border-color: #E2E8F0;
+                          -fx-border-width: 1.5;
+                          -fx-border-radius: 8;
+                          -fx-background-radius: 8;
+                          -fx-padding: 9 14;
+                          -fx-font-size: 13px;
+                          -fx-text-fill: #0F172A;
+                          -fx-prompt-text-fill: #CBD5E1;"/>
+        <Button text="+ Add Product"
+                onAction="#handleAdd"
+                style="-fx-background-color: #6366F1;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-font-size: 12px;
+                       -fx-padding: 10 20;
+                       -fx-background-radius: 8;
+                       -fx-cursor: hand;
+                       -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.3), 10, 0, 0, 3);"/>
+    </HBox>
+
+    <!-- KPI Cards -->
+    <HBox spacing="16" style="-fx-padding: 0 0 20 0;">
+
+        <!-- Total Products -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                     -fx-padding: 20;">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="📦" style="-fx-font-size: 16px;"/>
+                <Label text="TOTAL PRODUCTS"
+                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                              -fx-text-fill: #94A3B8; -fx-letter-spacing: 1px;"/>
+            </HBox>
+            <Label fx:id="lblTotalProducts" text="0"
+                   style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+            <Label text="Products in system"
+                   style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+            <Region style="-fx-background-color: #6366F1; -fx-background-radius: 4;"
+                    prefHeight="3" maxWidth="48"/>
+        </VBox>
+
+        <!-- Low Stock -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                     -fx-padding: 20;">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="⚠️" style="-fx-font-size: 16px;"/>
+                <Label text="LOW STOCK ALERTS"
+                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                              -fx-text-fill: #94A3B8; -fx-letter-spacing: 1px;"/>
+            </HBox>
+            <Label fx:id="lblLowStock" text="0"
+                   style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: #EF4444;"/>
+            <Label text="Needs reorder"
+                   style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+            <Region style="-fx-background-color: #EF4444; -fx-background-radius: 4;"
+                    prefHeight="3" maxWidth="48"/>
+        </VBox>
+
+        <!-- Inventory Value -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                     -fx-padding: 20;">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="💰" style="-fx-font-size: 16px;"/>
+                <Label text="INVENTORY VALUE"
+                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                              -fx-text-fill: #94A3B8; -fx-letter-spacing: 1px;"/>
+            </HBox>
+            <Label fx:id="lblTotalValue" text="₹0"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+            <Label text="Total stock value"
+                   style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+            <Region style="-fx-background-color: #059669; -fx-background-radius: 4;"
+                    prefHeight="3" maxWidth="48"/>
+        </VBox>
+
+        <!-- Categories -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                     -fx-padding: 20;">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="🗂" style="-fx-font-size: 16px;"/>
+                <Label text="CATEGORIES"
+                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                              -fx-text-fill: #94A3B8; -fx-letter-spacing: 1px;"/>
+            </HBox>
+            <Label fx:id="lblCategories" text="0"
+                   style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: #0EA5E9;"/>
+            <Label text="Unique categories"
+                   style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+            <Region style="-fx-background-color: #0EA5E9; -fx-background-radius: 4;"
+                    prefHeight="3" maxWidth="48"/>
+        </VBox>
+    </HBox>
+
+    <!-- Table + Side Panel -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Products Table Card -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                     -fx-padding: 20;">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Product Inventory"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="📤 Export" onAction="#handleExportCSV"
+                        style="-fx-background-color: #F8FAFC;
+                               -fx-text-fill: #475569;
+                               -fx-border-color: #E2E8F0;
+                               -fx-border-width: 1;
+                               -fx-border-radius: 6;
+                               -fx-background-radius: 6;
+                               -fx-font-size: 11px;
+                               -fx-padding: 6 14;
+                               -fx-cursor: hand;"/>
+            </HBox>
+
+            <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: transparent;
+                              -fx-table-cell-border-color: #F1F5F9;
+                              -fx-font-size: 13px;">
+                <columns>
+                    <TableColumn fx:id="colId"       text="ID"       prefWidth="45"/>
+                    <TableColumn fx:id="colName"     text="Product"  prefWidth="160"/>
+                    <TableColumn fx:id="colCategory" text="Category" prefWidth="110"/>
+                    <TableColumn fx:id="colQty"      text="Stock"    prefWidth="70"/>
+                    <TableColumn fx:id="colPrice"    text="Price"    prefWidth="95"/>
+                    <TableColumn fx:id="colReorder"  text="Reorder"  prefWidth="75"/>
+                    <TableColumn fx:id="colStatus"   text="Status"   prefWidth="100"/>
+                </columns>
+                <placeholder>
+                    <Label text="No products found"
+                           style="-fx-text-fill: #94A3B8;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- Right Panel -->
+        <VBox spacing="16" prefWidth="300">
+
+            <!-- Stock Overview Chart -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                         -fx-padding: 16;">
+                <Label text="Stock Overview"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                <BarChart fx:id="barChart" prefHeight="185" animated="true"
+                          legendVisible="false"
+                          style="-fx-background-color: transparent;
+                                 -fx-plot-background-color: transparent;">
+                    <xAxis>
+                        <CategoryAxis fx:id="xAxis"
+                                      style="-fx-tick-label-fill: #94A3B8;
+                                             -fx-tick-mark-visible: false;"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="yAxis"
+                                    style="-fx-tick-label-fill: #94A3B8;"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Quick Edit Panel -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);
+                         -fx-padding: 16;">
+                <Label text="Quick Edit"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+
+                <TextField fx:id="tfName" promptText="Product name"
+                           style="-fx-background-color: #F8FAFC;
+                                  -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-padding: 9 12; -fx-font-size: 12px;"/>
+                <TextField fx:id="tfCategory" promptText="Category"
+                           style="-fx-background-color: #F8FAFC;
+                                  -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-padding: 9 12; -fx-font-size: 12px;"/>
+                <HBox spacing="8">
+                    <TextField fx:id="tfQty" promptText="Qty"
+                               HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #F8FAFC;
+                                      -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                                      -fx-border-radius: 7; -fx-background-radius: 7;
+                                      -fx-padding: 9 12; -fx-font-size: 12px;"/>
+                    <TextField fx:id="tfReorder" promptText="Reorder"
+                               HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #F8FAFC;
+                                      -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                                      -fx-border-radius: 7; -fx-background-radius: 7;
+                                      -fx-padding: 9 12; -fx-font-size: 12px;"/>
+                </HBox>
+                <TextField fx:id="tfPrice" promptText="Price (₹)"
+                           style="-fx-background-color: #F8FAFC;
+                                  -fx-border-color: #E2E8F0; -fx-border-width: 1;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-padding: 9 12; -fx-font-size: 12px;"/>
+                <HBox spacing="8">
+                    <Button fx:id="btnUpdate" text="Update"
+                            onAction="#handleUpdate"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            style="-fx-background-color: #6366F1;
+                                   -fx-text-fill: white; -fx-font-weight: bold;
+                                   -fx-padding: 9; -fx-background-radius: 7;
+                                   -fx-cursor: hand;"/>
+                    <Button fx:id="btnDelete" text="Delete"
+                            onAction="#handleDelete"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            style="-fx-background-color: #FEF2F2;
+                                   -fx-text-fill: #EF4444; -fx-font-weight: bold;
+                                   -fx-border-color: #FECACA; -fx-border-width: 1;
+                                   -fx-border-radius: 7; -fx-padding: 9;
+                                   -fx-background-radius: 7; -fx-cursor: hand;"/>
+                </HBox>
+                <Label fx:id="lblStatus" text="Select a row to edit"
+                       style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

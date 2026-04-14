@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.inventorypro.ui.TransactionController"
+      spacing="20" style="-fx-padding:28;-fx-background-color:#F1F5F9;">
+
+    <VBox spacing="4">
+        <Label text="🔄 Transactions"
+               style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+        <Label text="Record stock in / stock out movements"
+               style="-fx-font-size:12px;-fx-text-fill:#94A3B8;"/>
+    </VBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Table -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS"
+              style="-fx-background-color:white;-fx-background-radius:12;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:20;">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Transaction History"
+                       style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotal" text=""
+                       style="-fx-font-size:11px;-fx-text-fill:#94A3B8;"/>
+            </HBox>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color:transparent;-fx-table-cell-border-color:#F1F5F9;">
+                <columns>
+                    <TableColumn fx:id="colId"      text="ID"      prefWidth="50"/>
+                    <TableColumn fx:id="colProduct"  text="Product" prefWidth="140"/>
+                    <TableColumn fx:id="colType"     text="Type"   prefWidth="90"/>
+                    <TableColumn fx:id="colQty"      text="Qty"    prefWidth="70"/>
+                    <TableColumn fx:id="colDate"     text="Date"   prefWidth="140"/>
+                    <TableColumn fx:id="colNote"     text="Note"   prefWidth="160"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Add form -->
+        <VBox spacing="14" prefWidth="280"
+              style="-fx-background-color:white;-fx-background-radius:12;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:24;">
+            <Label text="New Transaction"
+                   style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <VBox spacing="5">
+                <Label text="Product" style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#374151;"/>
+                <ComboBox fx:id="cbProduct" maxWidth="Infinity"
+                          style="-fx-background-color:#F8FAFC;-fx-border-color:#E2E8F0;
+                                 -fx-border-radius:7;-fx-background-radius:7;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Type" style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#374151;"/>
+                <ComboBox fx:id="cbType" maxWidth="Infinity"
+                          style="-fx-background-color:#F8FAFC;-fx-border-color:#E2E8F0;
+                                 -fx-border-radius:7;-fx-background-radius:7;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Quantity" style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#374151;"/>
+                <TextField fx:id="tfQty" promptText="Enter quantity"
+                           style="-fx-background-color:#F8FAFC;-fx-border-color:#E2E8F0;
+                                  -fx-border-width:1;-fx-border-radius:7;-fx-background-radius:7;
+                                  -fx-padding:9 12;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Note (optional)" style="-fx-font-size:11px;-fx-font-weight:bold;-fx-text-fill:#374151;"/>
+                <TextField fx:id="tfNote" promptText="Optional note"
+                           style="-fx-background-color:#F8FAFC;-fx-border-color:#E2E8F0;
+                                  -fx-border-width:1;-fx-border-radius:7;-fx-background-radius:7;
+                                  -fx-padding:9 12;"/>
+            </VBox>
+            <Button text="+ Record Transaction" onAction="#handleAdd" maxWidth="Infinity"
+                    style="-fx-background-color:#6366F1;-fx-text-fill:white;
+                           -fx-font-weight:bold;-fx-padding:12;
+                           -fx-background-radius:8;-fx-cursor:hand;"/>
+            <Label fx:id="lblStatus" text=""
+                   style="-fx-font-size:11px;-fx-text-fill:#6366F1;"/>
+        </VBox>
+    </HBox>
+</VBox>

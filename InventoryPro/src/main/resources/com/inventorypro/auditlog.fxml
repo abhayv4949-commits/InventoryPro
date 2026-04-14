@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.inventorypro.ui.AuditLogController"
+      spacing="20" style="-fx-padding:28;-fx-background-color:#F1F5F9;">
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox HBox.hgrow="ALWAYS" spacing="4">
+            <Label text="📋 Audit Log"
+                   style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <Label text="Complete history of all system actions"
+                   style="-fx-font-size:12px;-fx-text-fill:#94A3B8;"/>
+        </VBox>
+        <TextField fx:id="tfSearch" promptText="🔍 Search logs..."
+                   prefWidth="260"
+                   style="-fx-background-color:white;-fx-border-color:#E2E8F0;
+                          -fx-border-width:1.5;-fx-border-radius:8;-fx-background-radius:8;
+                          -fx-padding:9 14;-fx-font-size:13px;"/>
+    </HBox>
+
+    <VBox spacing="12" VBox.vgrow="ALWAYS"
+          style="-fx-background-color:white;-fx-background-radius:12;
+                 -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:20;">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="System Activity"
+                   style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTotal" text=""
+                   style="-fx-font-size:11px;-fx-text-fill:#94A3B8;"/>
+        </HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color:transparent;-fx-table-cell-border-color:#F1F5F9;">
+            <columns>
+                <TableColumn fx:id="colId"   text="ID"          prefWidth="55"/>
+                <TableColumn fx:id="colUser" text="User"        prefWidth="100"/>
+                <TableColumn fx:id="colAction" text="Action"    prefWidth="130"/>
+                <TableColumn fx:id="colDesc" text="Description" prefWidth="350"/>
+                <TableColumn fx:id="colTime" text="Timestamp"   prefWidth="160"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

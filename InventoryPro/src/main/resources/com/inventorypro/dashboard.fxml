@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventorypro.ui.DashboardController"
+            style="-fx-background-color: #F1F5F9;"
+            prefWidth="1280" prefHeight="760">
+    <left>
+        <VBox prefWidth="220" spacing="2"
+              style="-fx-background-color: white;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 16, 2, 0, 0);
+                     -fx-padding: 24 12 24 12;">
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 8 28 8;">
+                <Label text="⬡" style="-fx-font-size: 22px; -fx-text-fill: #6366F1;"/>
+                <VBox>
+                    <Label text="InventoryPro"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                    <Label fx:id="lblRole" text="ADMIN"
+                           style="-fx-font-size: 9px; -fx-text-fill: #6366F1;
+                                  -fx-letter-spacing: 1.5px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MAIN MENU"
+                   style="-fx-font-size: 9px; -fx-text-fill: #94A3B8;
+                          -fx-letter-spacing: 1.5px; -fx-padding: 0 8 6 8;
+                          -fx-font-weight: bold;"/>
+            <Button fx:id="btnDashboard"    text="  📊  Dashboard"    onAction="#showDashboard"    maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnProducts"     text="  📦  Products"     onAction="#showProducts"     maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnTransactions" text="  🔄  Transactions" onAction="#showTransactions" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnAuditLog"     text="  📋  Audit Log"    onAction="#showAuditLog"     maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+
+            <Label text="AI FEATURES"
+                   style="-fx-font-size: 9px; -fx-text-fill: #94A3B8;
+                          -fx-letter-spacing: 1.5px; -fx-padding: 14 8 6 8;
+                          -fx-font-weight: bold;"/>
+            <Button fx:id="btnNLP"      text="  💬  NLP Query"    onAction="#showNLP"      maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnForecast" text="  📈  AI Forecast"  onAction="#showForecast" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnAnomaly"  text="  🚨  Anomaly"      onAction="#showAnomaly"  maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+            <Button fx:id="btnCSV"      text="  📂  CSV Import"   onAction="#showCSV"      maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:transparent;-fx-text-fill:#475569;-fx-font-size:13px;
+                           -fx-padding:10 16;-fx-background-radius:8;-fx-cursor:hand;"/>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator style="-fx-background-color: #F1F5F9;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 12 8 0 8;">
+                <Label text="👤" style="-fx-font-size: 20px;"/>
+                <VBox>
+                    <Label fx:id="lblUsername" text="admin"
+                           style="-fx-text-fill:#0F172A;-fx-font-size:13px;-fx-font-weight:bold;"/>
+                    <Label text="Signed in"
+                           style="-fx-text-fill:#94A3B8;-fx-font-size:10px;"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="⏻" onAction="#handleLogout"
+                        style="-fx-background-color:#FEF2F2;-fx-text-fill:#EF4444;
+                               -fx-font-size:14px;-fx-padding:6 10;
+                               -fx-background-radius:8;-fx-cursor:hand;"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentPane"
+                   style="-fx-background-color: #F1F5F9;"/>
+    </center>
+</BorderPane>

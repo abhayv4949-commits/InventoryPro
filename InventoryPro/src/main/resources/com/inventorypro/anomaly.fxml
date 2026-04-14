@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.inventorypro.ui.AnomalyController"
+      spacing="20" style="-fx-padding:28;-fx-background-color:#F1F5F9;">
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="🚨 Anomaly Detection"
+                   style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <Label text="Isolation Forest ML model detects suspicious transactions"
+                   style="-fx-font-size:12px;-fx-text-fill:#94A3B8;"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2"
+              style="-fx-background-color:#FEF2F2;-fx-background-radius:10;
+                     -fx-border-color:#FECACA;-fx-border-width:1;
+                     -fx-border-radius:10;-fx-padding:12 20;">
+            <Label text="FLAGGED"
+                   style="-fx-font-size:9px;-fx-font-weight:bold;-fx-text-fill:#94A3B8;
+                          -fx-letter-spacing:1px;"/>
+            <Label fx:id="lblAnomalyCount" text="0"
+                   style="-fx-font-size:28px;-fx-font-weight:bold;-fx-text-fill:#EF4444;"/>
+        </VBox>
+        <Button text="🤖 Detect Anomalies" onAction="#handleDetect"
+                style="-fx-background-color:#EF4444;-fx-text-fill:white;
+                       -fx-font-weight:bold;-fx-font-size:13px;-fx-padding:12 22;
+                       -fx-background-radius:8;-fx-cursor:hand;"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="12" HBox.hgrow="ALWAYS"
+              style="-fx-background-color:white;-fx-background-radius:12;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:20;">
+            <Label text="All Transactions (red = suspicious qty > 100)"
+                   style="-fx-font-size:13px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <Label fx:id="lblStatus" text=""
+                   style="-fx-font-size:11px;-fx-text-fill:#94A3B8;"/>
+            <TableView fx:id="tblTransactions" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color:transparent;-fx-table-cell-border-color:#F1F5F9;">
+                <columns>
+                    <TableColumn fx:id="colId"      text="ID"       prefWidth="50"/>
+                    <TableColumn fx:id="colProduct"  text="Product" prefWidth="140"/>
+                    <TableColumn fx:id="colType"     text="Type"    prefWidth="80"/>
+                    <TableColumn fx:id="colQty"      text="Qty"     prefWidth="70"/>
+                    <TableColumn fx:id="colDate"     text="Date"    prefWidth="130"/>
+                    <TableColumn fx:id="colNote"     text="Note"    prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="12" prefWidth="300"
+              style="-fx-background-color:white;-fx-background-radius:12;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),12,0,0,3);-fx-padding:20;">
+            <Label text="🤖 AI Analysis Report"
+                   style="-fx-font-size:13px;-fx-font-weight:bold;-fx-text-fill:#0F172A;"/>
+            <TextArea fx:id="taResults" editable="false" VBox.vgrow="ALWAYS"
+                      promptText="Click 'Detect Anomalies' to run analysis..."
+                      style="-fx-background-color:#F8FAFC;-fx-border-color:#E2E8F0;
+                             -fx-border-radius:8;-fx-background-radius:8;
+                             -fx-font-size:12px;"/>
+        </VBox>
+    </HBox>
+</VBox>
